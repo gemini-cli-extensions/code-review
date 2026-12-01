@@ -1,7 +1,10 @@
-description = "Reviews the code changes on your current branch"
+description = "Reviews branch or uncommitted code changes"
 prompt = """
 <CONTEXT>
-    **Code Changes**: call the `git diff -U5 --merge-base origin/HEAD` tool to retrieve the changes.
+    **User Request**: {{args}}
+    **Code Changes**: Select the diff based on the user's requested scope:
+    - If the user explicitly asks to review local, uncommitted, or working-tree changes, run `git diff -U5 HEAD`. This includes staged and unstaged changes to tracked files without including changes already committed on the branch.
+    - For branch or PR changes, or when no scope is specified, run `git diff -U5 --merge-base origin/HEAD` to preserve the default branch comparison.
 </CONTEXT>
 
 <PROTOCOL>
