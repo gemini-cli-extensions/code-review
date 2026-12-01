@@ -21,6 +21,14 @@ If you do not yet have Gemini CLI installed, or if the installed version is olde
 
 The Code Review extension adds the `/code-review` command to Gemini CLI which analyzes code changes on your current branch for quality issues.
 
+By default, it compares against the merge base with `origin/HEAD`. To review only uncommitted changes, request that scope explicitly:
+
+```text
+/code-review my uncommitted changes
+```
+
+This reviews staged and unstaged changes to tracked files against `HEAD`, excluding changes already committed on the branch. Untracked files must be added to Git first to appear in the diff.
+
 ### Reviewing a pull request
 
 The Code Review extension adds the `/pr-code-review` command to Gemini CLI which analyzes code changes on your pull request for quality issues.
